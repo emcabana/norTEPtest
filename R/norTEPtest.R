@@ -36,7 +36,7 @@
 #' @export
 TEPnor <- function(X,type='skew',l=10,nrep=1000){
 	Qdat <- TEPest(X,type=type,l=l)
-	Qrep <- sapply(1:nrep,function(i){Xsim=stats::rnorm(length(X))
+	Qrep <- sapply(1:nrep,function(i){Xsim=rnorm(length(X))
 		TEPest(Xsim,type=type,l=l)})
 		pval <- mean(Qrep>rep(Qdat,length(Qrep)))
 		return(list(pval=pval,type=type,est=Qdat))
@@ -77,8 +77,8 @@ C_matrix_MC_par <- function(l, N_per_core = 1e8, block_size = 1e5,
     set.seed(seed + b)
     C_loc <- matrix(0, l+1, l+1)
     for (i in seq_len(n_blocks)) {
-      s  <- stats::rnorm(block_size); t <- stats::rnorm(block_size)
-      u  <- stats::pnorm(s);          v <- stats::pnorm(t)
+      s  <- rnorm(block_size); t <- rnorm(block_size)
+      u  <- pnorm(s);          v <- pnorm(t)
       g  <- (abs(u - v) - 0.5)^2 + 0.25
       Hs <- eval_hvec_stable(s, l)
       Ht <- eval_hvec_stable(t, l)
@@ -115,4 +115,3 @@ TEPest=function(X,type='skew',l=10){
 		herm=c(herm[2],herm[1],herm[3:length(herm)])}
 	Q=t(herm)%*%Cmat%*%herm	
 }
-
